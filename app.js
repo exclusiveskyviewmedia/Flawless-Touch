@@ -1,0 +1,11 @@
+const PIXEL={meta:"",tiktok:""};
+if(PIXEL.meta){!function(f,b,e,v){if(f.fbq)return;const n=f.fbq=function(){n.callMethod?n.callMethod(...arguments):n.queue.push(arguments)};n.queue=[];n.loaded=!0;n.version='2.0';const t=b.createElement(e);t.async=!0;t.src=v;b.head.appendChild(t)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL.meta);fbq('track','PageView')}
+if(PIXEL.tiktok){const q=window.ttq=window.ttq||[];['page','track'].forEach(m=>q[m]=(...a)=>q.push([m,...a]));q._i={[PIXEL.tiktok]:[]};q._t={[PIXEL.tiktok]:Date.now()};q._o={};const s=document.createElement('script');s.async=true;s.src='https://analytics.tiktok.com/i18n/pixel/events.js?sdkid='+PIXEL.tiktok+'&lib=ttq';document.head.appendChild(s);ttq.page()}
+const dt=document.querySelector('[type=date]');if(dt)dt.min=new Date().toLocaleDateString('en-CA');const f=document.querySelector('form');if(f){const s=[...f.querySelectorAll('fieldset')],bar=f.querySelector('.bar i');let n=0;
+const show=i=>{n=i;s.forEach((x,j)=>x.hidden=j!==i);bar&&(bar.style.width=(i+1)/s.length*100+'%')};show(0);
+const ok=()=>[...s[n].querySelectorAll('input,select,textarea')].every(e=>e.reportValidity());
+f.addEventListener('click',e=>{if(e.target.matches('[data-next]')&&ok())show(n+1);if(e.target.matches('[data-back]'))show(n-1)});
+f.addEventListener('submit',e=>{e.preventDefault();if(!ok())return;if(n<s.length-1)return show(n+1);const d=Object.fromEntries(new FormData(f));
+const lines=[...f.querySelectorAll('input,select,textarea')].filter(e=>e.value).map(e=>f.querySelector('label[for="'+e.id+'"]').textContent+': '+e.value).join('\n');const t=f.id!=='quote'?'Hello Flawless Touch, '+f.dataset.intro+'\n\n'+lines:`Hello Flawless Touch, my name is ${d.name}. I need ${d.service} for my ${d.property} in ${d.area}.\n\nSize: ${d.size}\nBiggest concern: ${d.concern}\nWhen: ${d.when}\nMy phone: ${d.phone}${d.notes?'\nMore details: '+d.notes:''}\n\nPlease send me a quote.`;
+const l='https://wa.me/2347010238537?text='+encodeURIComponent(t);window.fbq&&fbq('track','Lead');window.ttq&&ttq.track('SubmitForm');
+const a=f.querySelector('#done');a.hidden=false;a.querySelector('a').href=l;s[n].hidden=true;location.href=l})}
