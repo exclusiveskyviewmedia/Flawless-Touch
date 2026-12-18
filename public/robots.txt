@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flawlesstouch.com.ng/sitemap.xml
